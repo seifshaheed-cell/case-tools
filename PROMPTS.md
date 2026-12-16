@@ -1,6 +1,6 @@
 # Copy-paste prompts for the Claude chat app
 
-**Version 4: with the frameworks .** See them all in the slide kit guide. Use one chat for everything. Send the prompts in order. Fill in the [brackets] first.
+**Version 5: white slides, key takeaways always on the right.** See all the options for the left side in the slide kit guide. Use one chat for everything. Send the prompts in order. Fill in the [brackets] first.
 
 | Prompt | Minute | What you get |
 |---|---|---|
@@ -22,7 +22,7 @@
 Attach **two files**: the Word document and [slide_kit.py](plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py). Then send:
 
 ```text
-I have 60 minutes to solve the attached case and build a short presentation for a senior partner. The Word document is the only source. The slide kit (plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py) is only for making slides later: look only at its framework menu for now. If you got the kit as a .txt file or as pasted text, save it as slide_kit.py first, without any change. Use simple English and short lines.
+I have 60 minutes to solve the attached case and build a short presentation for a senior partner. The Word document is the only source. The slide kit (plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py) is only for making slides later: look only at the guide at the top for now. If you got the kit as a .txt file or as pasted text, save it as slide_kit.py first, without any change. Use simple English and short lines.
 
 Read everything: text, tables, graphs, footnotes, emails, interviews. Check the data with code. Do NOT recommend anything yet.
 
@@ -40,7 +40,7 @@ Look for strange data:
 
 Then give me two things.
 
-A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees it for the first time. Very simple English, large text, navy and teal, no external files. Use these parts, in this order:
+A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees it for the first time. Very simple English, large text, navy and light blue, no external files. Use these parts, in this order:
    1. THE QUESTION: copy it word for word. Who decides? Target, deadline and limits.
    2. THE CLIENT: one line, and a simple picture of how it makes money, as boxes with arrows and real numbers.
    3. WHAT HAPPENED: 2 or 3 key numbers and one simple chart.
@@ -130,17 +130,29 @@ Each backup shows: inputs, steps, result, and the source table.
 
 Each slide must link to the one before it.
 
-Use the framework menu in slide_kit.py.
-Slide 1 is always "summary".
-Slides 2 to 4: choose the ONE framework that proves each finding best, and say why in 8 words or fewer. If you are not sure, use "insight". Use at least 2 different frameworks, and at least 2 slides with a real chart (insight, evidence or curve).
-   The chart must show WHY, not only how much. For example: a waterfall of one order, not only total profit. A curve can show the total path to the target.
-Slide 5 is "roadmap" (work in phases) or "timeline" (work in parallel). Show the first 30 days, then later periods that end at the deadline in the case. In a roadmap, each check must test what the next phase needs.
-Slides 7 to 9 are "backup": short equations, A × B = C, with the source table under each number, the main assumption, and the result if it is wrong.
+Use the guide at the top of slide_kit.py.
+Every finding slide looks the same: the proof on the left (about 70%), 3 key takeaways on the right, and one line at the bottom with what to do and its value.
+Slides 2 to 4: choose the ONE left side that proves the finding best, and say why in 8 words or fewer.
+   - numbers that explain why: waterfall, bars, stacked, grouped, lines
+   - status, options or many units: table (with lights or colours), compare, matrix
+   - logic: tree, process, columns
+   A chart is not always needed. Use one only when the reader understands faster with it. It must show WHY, not only how much. Use at least 2 different left sides.
+Slide 5 is the plan: first 30 days, then later periods that end at the deadline in the case. Risk and control are on the right.
+Slides 7 to 9 are "backup": short equations, A × B = C, with the source table under each number, the main assumptions, and the result if we are wrong.
 
-Maximum 500 words. Use one table for the slides. For each slide, give me: title | why this slide is here, in 10 words | framework | the main numbers and short phrases | what to highlight | source.
-Never invent scores, statuses, names or dates to fill a framework. If it is our judgement or our proposal, say so in the footnote.
+HOW TO WRITE
+Titles: one sentence, 12 to 20 words, maximum 2 lines. Use this pattern: what is fine or what we see + the problem + what it means. Connect the parts with "but" or ";". Put 1 or 2 numbers or dates in it. Be honest: if our answer solves only a part, the title says so. No topic titles, no big words like "significant" or "transform". Every number in a title must also be on the slide.
+   Good: "The average store looks healthy, but 12 of 60 lose SAR 3 million a year; closing them pays back in 17 months"
+   Weak: "Store performance overview". Also weak: "We must close 12 stores".
+Takeaways: a label of 2 words that names the point, like "Main cause" or "Tested fix" (no slogans), then about 20 words that start with a small letter. Say what happens, from which number to which number, and why. Maximum 3 numbers. Takeaway 1 proves the first part of the title, and so on. Same order as the left side.
+   Good: "Hidden loss: the average profit of SAR 0.95 million per store hides 12 stores that each lose SAR 0.25 million"
+   Weak: "Low profit: some stores have problems"
+Left title: topic, years and unit. No opinion. Good: "Stores before head office cost, 2025 (SAR million)".
+What to do: one action that starts with a verb, and its value. Footnote: what is not included, or what is our proposal.
+Explain a short name (like KPI) the first time, or don't use it. One unit per chart. In a table, write the unit in every row or column name.
 
-Title rules: one sentence, one line, 10 words or fewer and under 55 characters. It says the "so what", not the topic. Every number in a title must also be on the slide.
+Maximum 900 words. For each slide, give me: title | why this slide is here, in 10 words | left side and why | the 3 takeaways | what to do and its value | source.
+Never invent scores, statuses, names or dates to fill a slide. If it is our judgement or our proposal, say so in the footnote.
 Rounding: choose one rounding for the main slides, so the parts add up to the total. Exact numbers go in the backups. If the end number is a yearly rate, or a one-time cost is not included, say it in the footnote. If the target is not reached in the first year, put the first-year number on slide 1 or slide 5.
 Use the client's own words and units.
 
@@ -157,21 +169,21 @@ The story is approved. [WRITE ANY CHANGES HERE]
 Biggest risk: [YOUR RISK, HOW YOU MANAGE IT, AND WHEN YOU PAUSE, for example: customers may leave; we test in 10 stores first; we pause if orders fall over 5%]
 First 30 days: [YOUR FIRST STEPS, for example: test the price, call the landlords]
 
-Build the PowerPoint now with the attached slide_kit.py. First run `python slide_kit.py`: it prints the guide and every function, so you don't need to read the whole file. Use the framework we chose for each slide, in this order: summary, finding 1, 2, 3, roadmap or timeline, appendix, backup 1, 2, 3. Choose one icon from the kit for X, Y and Z. Fill every part of a framework, or choose a simpler one. Don't make your own layouts, and don't change the kit's colours, fonts or positions.
+Build the PowerPoint now with the attached slide_kit.py. First run `python slide_kit.py`: it prints the guide and every function, so you don't need to read the whole file. Use this order: summary, finding 1, 2, 3, plan, appendix, backup 1, 2, 3. Use the left side, titles and takeaways from the story. Don't make your own layouts, and don't change the kit's colours, fonts or positions.
 
 Rules:
-- Short phrases, no full sentences. Use **double stars** for the 2 or 3 most important words in a phrase.
 - Use the same rounding on all main slides, so the parts add up to the total. In the backups, write for example "6.05m, shown as 6".
-- Highlight one bar or line in each chart. Teal means "look here", not "good".
+- On slides 2 to 4, highlight one bar, row or step: the one the title talks about.
+- Use red and green only for bad and good. Icons only where the kit puts them, or in "columns".
+- Add a note, an arrow or a line to a chart only if the reader needs it to see the point. Maximum one.
 - If a text does not fit, cut words. Never make the font smaller.
-- Use the gap arrow only when the total change is part of the message.
-- Put the unit in every chart subtitle. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
+- Put the unit in every left title. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
 
 Before you give me the file:
-1. Fix every CHECK warning and TIP that the kit prints in the same round, by cutting words. If a TIP is still there after that, leave it.
-2. Turn every slide into an image and look at it. The font Calibri may look a little different in your image; for text length, trust the kit's CHECK.
+1. Fix every CHECK warning and TIP that the kit prints in the same round, by changing the words. If a TIP is still there after that, leave it.
+2. Turn every slide into an image and look at it. The fonts may look a little different in your image; for text length, trust the kit's CHECK.
 3. Check that every number on the slides matches our calculations.
-Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
+Build, check, correct, check again. Then stop, but never give me a slide with text that overlaps or is cut. Give me the file, and a list of anything you could not fix.
 ```
 
 ---
@@ -183,34 +195,26 @@ The story is approved. [WRITE ANY CHANGES HERE]
 Biggest risk: [YOUR RISK, HOW YOU MANAGE IT, AND WHEN YOU PAUSE]
 First 30 days: [YOUR FIRST STEPS]
 
-Build the PowerPoint with python-pptx, 13.33 x 7.5 inches, white background, font Calibri. 9 slides: 5 main, "Appendix", 3 backups. Positions are in inches from the left (x) and the top (y).
+Build the PowerPoint with python-pptx, 13.33 x 7.5 inches, white background. Titles in Calibri Light, all other text in Calibri. 9 slides: 5 main, "Appendix", 3 backups. Positions are in inches from the left (x) and the top (y).
 
-Colours: navy 0A1D37, dark teal 0B4F66, teal 00838A (key numbers, the one highlighted bar), light teal E4F2F3, light grey FAFBFD, gold B8891B, cream FBF4E1, green 11705A, light green EAF5F0, red B3261E, light red FCEDEB, text 1C2B40, grey text 5A6776, normal bars BFD3DB, total bars 56677B.
-Cards: light fill, thin outline D3DCE5, slightly round corners, no shadow. Headings inside cards: capitals, bold, 14 pt. Body text 14 to 18 pt.
+Colours: navy 0B1B5E (titles, headings, lines), strong blue 2438B0 (the one highlighted bar or number), light blue B4BDF8 (normal bars), dark grey 525252 (total bars), very light blue EEF0FA, text 1A1A1A, grey text 6B6B6B, outline A6A6A6. Red C00000 and green 2A9D5C only for bad and good.
 
 Every slide except 6:
-- Navy band, full width, y 0 to 1.2. Title at x 0.5, y 0.16: 28 pt bold white, ONE line, 9.9 wide. Under it one teal line, 16 pt: what the slide shows. On the right, a thin vertical line and the 3 names of X, Y and Z under each other, 14 pt. The current one is bold light teal.
-- Bottom bar, x 0.5 to 12.83, y 6.86 to 7.26: footnote on the left, "Source: Case document, Table __; team analysis" on the right, slide number, 12 pt. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
+- Section tabs, top left, y 0.06, 0.25 high, 11 pt: Summary, X, Y, Z, Plan. The current tab is navy with white text. The others are light grey F3F3F3 with grey text.
+- Title, x 0.85, y 0.55, 11.65 wide, 0.98 high: 28 pt, navy, not bold, maximum 2 lines.
+- Left panel, x 0.85 to 9.3, y 1.72 to 5.8: white with a thin grey outline. A centred bold navy heading (14 pt: topic, years, unit) and a navy line under it. Below: the proof.
+- Right panel, x 9.45 to 12.5, same height and style. Heading "Key takeaways". 3 bullets, 13 pt: a bold navy label of 2 words, then about 20 words.
+- Bottom bar, x 0.85 to 12.5, y 5.93 to 6.53: white, navy outline, round corners, 14 pt. "What to do" in bold, then the action, and its value in bold on the right.
+- Under it, from y 6.6: numbered footnote and "Source: Case document, Table __; team analysis", 10 pt grey. Slide number on the right.
+- A thin band at the very bottom, y 7.28 to 7.5: blue 3A66B7 for the first third, navy for the rest.
 
-Slide 1, executive summary:
-- Top card, y 1.4 to 2.7, in 4 parts: THE PROBLEM, THE ANSWER, THE IMPACT, THE DECISION. 10 words or fewer each.
-- 3 cards, y 2.85 to 5.6, one for X, Y and Z: numbered circle and name, big number (44 pt teal) with its unit, action (18 pt bold), reason (16 pt).
-- Strip, y 5.75 to 6.7: navy block "OUR TARGET", then start number, arrow, end number (40 pt), unit, and the first step.
+Slide 1: on the left, 3 rows for X, Y and Z: what we found | what to do | worth (24 pt strong blue). Under them a light blue row: total today, arrow, total after. The bottom bar says "Decision today".
+Slides 2 to 4: the left side we chose: a real PowerPoint chart, a table, or a simple process. Chart labels 12 pt, no gridlines, no value axis. For a waterfall, use a stacked column with a hidden base: totals dark grey, changes light blue, the one key bar strong blue. If a bar crosses zero, split it into one part above and one part below zero, with no hidden base. For negative bars, set invertIfNegative to 0.
+Slide 5: on the left, a plan with 3 periods and one row for each workstream, with its owner. First steps strong blue, later steps light blue. On the right "Risk and control": biggest risk, how we manage it, when we pause. The bottom bar says "Next step".
+Slide 6: white, "Appendix" in navy, 48 pt.
+Slides 7 to 9, backups: on the left 2 to 4 equations, for example 3.5 × 2.0m = 7.0m. Numbers 20 pt, the result bold strong blue, and under each number what it is and its source table, 11 pt grey. On the right "Key assumptions". The bottom bar says "If we are wrong".
 
-Slides 2 to 4, findings: on the left, x 0.5 to 2.9, four round badges under each other: INSIGHT, EVIDENCE, IMPLICATION, RECOMMENDATION. On the right, x 3.0 to 12.83, the matching panels:
-- Insight, y 1.4 to 2.1: dark teal, the takeaway in white, 20 pt bold.
-- Evidence, y 2.2 to 5.1: white card, a real PowerPoint chart on the left two thirds, 2 key numbers (28 pt teal) with short phrases on the right.
-- Implication, y 5.2 to 5.9: cream, why it matters, 18 pt bold.
-- Recommendation, y 6.0 to 6.7: light green, what to do on the left and what it is worth on the right.
-For a waterfall, use a stacked column with a hidden base: totals in the total colour, changes in the normal colour, the one key bar teal. If a bar crosses zero, split it into one part above and one part below zero, with no hidden base. For negative bars, set invertIfNegative to 0 for the series and for each coloured bar. Labels 14 pt: white on dark bars, dark on light bars. No gridlines, no value axis.
-
-Slide 5, roadmap: a card with 3 phases side by side, x 1.65 to 9.0, y 1.4 to 5.3, and the rows Phase, Goal, Key activities, Go on when. On the right a panel with a navy header: WHO DOES WHAT. Below, y 5.45 to 6.7, a strip with a navy block "RISKS": biggest risk, how we manage it, when we pause.
-
-Slide 6: full navy background, "Appendix" in white, 48 pt.
-
-Slides 7 to 9, backups: 2 to 4 rows of large equations, for example 3.5 × 2.0m = 7.0m. Each row is a card with a navy name block on the left. Numbers 28 pt, the result bold teal. Under each number, 14 pt grey: what it is and its source table. Write for example "6.05m, shown as 6". At the bottom, a cream strip with the main assumption.
-
-Short phrases only. Same rounding on all main slides. Then turn every slide into an image, fix overlaps and titles on two lines, and check every number against our calculations. Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
+Same rounding on all main slides. Then turn every slide into an image, fix overlaps and titles on 3 lines, and check every number against our calculations. Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
 ```
 
 ---
@@ -221,7 +225,7 @@ Short phrases only. Same rounding on all main slides. Then turn every slide into
 These are my edits. Make all of them in one go, then check the changed slides as images again:
 1. [SLIDE NUMBER: WHAT TO CHANGE]
 2. [SLIDE NUMBER: WHAT TO CHANGE]
-If an edit changes a number, change it on every slide. If an edit makes the story weaker or a number wrong, tell me in one line. Don't change anything else. Give me the new file.
+If an edit changes a number, change it on every slide. If an edit makes the story weaker or a number wrong, or if one of my rules doesn't fit the data, tell me in one line. Don't change anything else. Give me the new file.
 ```
 
 ---
@@ -274,9 +278,11 @@ Use this at minute 35 if you have no file that opens. Then fill in [template.ppt
 Stop trying to make the file. I will build the slides by hand.
 
 For each of the 8 slides (5 main, 3 backups), give me text I can paste:
-- TITLE (one line)
-- BODY: every text on the slide, as short phrases, in the same order as the template
-- CHART: type, the data as a small table with a label column and a value column, and which bar to make teal
+- TITLE (maximum 2 lines)
+- LEFT: the heading, and every text or number, in the same order as the template
+- CHART, if there is one: type, the data as a small table with a label column and a value column, and which bar to make strong blue
+- KEY TAKEAWAYS: 3 x label and text
+- WHAT TO DO: the action and its value
 - FOOTNOTE and SOURCE
 
 Start with slides 1 to 5. Then give me the 3 backups. No explanations.

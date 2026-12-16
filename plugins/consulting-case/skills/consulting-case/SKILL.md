@@ -50,7 +50,7 @@ Look for strange data:
 
 Then give me two things.
 
-A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees it for the first time. Very simple English, large text, navy and teal, no external files. Use these parts, in this order:
+A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees it for the first time. Very simple English, large text, navy and light blue, no external files. Use these parts, in this order:
    1. THE QUESTION: copy it word for word. Who decides? Target, deadline and limits.
    2. THE CLIENT: one line, and a simple picture of how it makes money, as boxes with arrows and real numbers.
    3. WHAT HAPPENED: 2 or 3 key numbers and one simple chart.
@@ -121,17 +121,29 @@ Each backup shows: inputs, steps, result, and the source table.
 
 Each slide must link to the one before it.
 
-Use the framework menu at the top of scripts/slide_kit.py.
-Slide 1 is always "summary".
-Slides 2 to 4: choose the ONE framework that proves each finding best, and say why in 8 words or fewer. If you are not sure, use "insight". Use at least 2 different frameworks, and at least 2 slides with a real chart (insight, evidence or curve).
-   The chart must show WHY, not only how much. For example: a waterfall of one order, not only total profit. A curve can show the total path to the target.
-Slide 5 is "roadmap" (work in phases) or "timeline" (work in parallel). Show the first 30 days, then later periods that end at the deadline in the case. In a roadmap, each check must test what the next phase needs.
-Slides 7 to 9 are "backup": short equations, A × B = C, with the source table under each number, the main assumption, and the result if it is wrong.
+Use the guide at the top of scripts/slide_kit.py.
+Every finding slide looks the same: the proof on the left (about 70%), 3 key takeaways on the right, and one line at the bottom with what to do and its value.
+Slides 2 to 4: choose the ONE left side that proves the finding best, and say why in 8 words or fewer.
+   - numbers that explain why: waterfall, bars, stacked, grouped, lines
+   - status, options or many units: table (with lights or colours), compare, matrix
+   - logic: tree, process, columns
+   A chart is not always needed. Use one only when the reader understands faster with it. It must show WHY, not only how much. Use at least 2 different left sides.
+Slide 5 is the plan: first 30 days, then later periods that end at the deadline in the case. Risk and control are on the right.
+Slides 7 to 9 are "backup": short equations, A × B = C, with the source table under each number, the main assumptions, and the result if we are wrong.
 
-Maximum 500 words. Use one table for the slides. For each slide, give me: title | why this slide is here, in 10 words | framework | the main numbers and short phrases | what to highlight | source.
-Never invent scores, statuses, names or dates to fill a framework. If it is our judgement or our proposal, say so in the footnote.
+HOW TO WRITE
+Titles: one sentence, 12 to 20 words, maximum 2 lines. Use this pattern: what is fine or what we see + the problem + what it means. Connect the parts with "but" or ";". Put 1 or 2 numbers or dates in it. Be honest: if our answer solves only a part, the title says so. No topic titles, no big words like "significant" or "transform". Every number in a title must also be on the slide.
+   Good: "The average store looks healthy, but 12 of 60 lose SAR 3 million a year; closing them pays back in 17 months"
+   Weak: "Store performance overview". Also weak: "We must close 12 stores".
+Takeaways: a label of 2 words that names the point, like "Main cause" or "Tested fix" (no slogans), then about 20 words that start with a small letter. Say what happens, from which number to which number, and why. Maximum 3 numbers. Takeaway 1 proves the first part of the title, and so on. Same order as the left side.
+   Good: "Hidden loss: the average profit of SAR 0.95 million per store hides 12 stores that each lose SAR 0.25 million"
+   Weak: "Low profit: some stores have problems"
+Left title: topic, years and unit. No opinion. Good: "Stores before head office cost, 2025 (SAR million)".
+What to do: one action that starts with a verb, and its value. Footnote: what is not included, or what is our proposal.
+Explain a short name (like KPI) the first time, or don't use it. One unit per chart. In a table, write the unit in every row or column name.
 
-Title rules: one sentence, one line, 10 words or fewer and under 55 characters. It says the "so what", not the topic. Every number in a title must also be on the slide.
+Maximum 900 words. For each slide, give me: title | why this slide is here, in 10 words | left side and why | the 3 takeaways | what to do and its value | source.
+Never invent scores, statuses, names or dates to fill a slide. If it is our judgement or our proposal, say so in the footnote.
 Rounding: choose one rounding for the main slides, so the parts add up to the total. Exact numbers go in the backups. If the end number is a yearly rate, or a one-time cost is not included, say it in the footnote. If the target is not reached in the first year, put the first-year number on slide 1 or slide 5.
 Use the client's own words and units.
 
@@ -142,26 +154,26 @@ Tell me if X, Y and Z overlap, or if any slide doesn't help answer the question.
 
 Input: changes to the story, the biggest risk (how we manage it, when we pause), and the first 30 days. If one is missing, propose it yourself and mark it as "our proposal" in the footnote. Don't stop to ask.
 
-Copy scripts/slide_kit.py from this skill's folder into your working folder. Don't change it. Run `python slide_kit.py`: it prints the guide and every function, so you don't need to read the whole file. Then build the PowerPoint with it. Use the framework we chose for each slide, in this order: summary, finding 1, 2, 3, roadmap or timeline, appendix, backup 1, 2, 3. Choose one icon from the kit for X, Y and Z. Fill every part of a framework, or choose a simpler one. Don't make your own layouts, and don't change the kit's colours, fonts or positions.
+Copy scripts/slide_kit.py from this skill's folder into your working folder. Don't change it. Run `python slide_kit.py`: it prints the guide and every function, so you don't need to read the whole file. Then build the PowerPoint with it. Use this order: summary, finding 1, 2, 3, plan, appendix, backup 1, 2, 3. Use the left side, titles and takeaways from the story. Don't make your own layouts, and don't change the kit's colours, fonts or positions.
 
 Rules:
-- Short phrases, no full sentences. Use **double stars** for the 2 or 3 most important words in a phrase.
 - Use the same rounding on all main slides, so the parts add up to the total. In the backups, write for example "6.05m, shown as 6".
-- Highlight one bar or line in each chart. Teal means "look here", not "good".
+- On slides 2 to 4, highlight one bar, row or step: the one the title talks about.
+- Use red and green only for bad and good. Icons only where the kit puts them, or in "columns".
+- Add a note, an arrow or a line to a chart only if the reader needs it to see the point. Maximum one.
 - If a text does not fit, cut words. Never make the font smaller.
-- Use the gap arrow only when the total change is part of the message.
-- Put the unit in every chart subtitle. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
+- Put the unit in every left title. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
 
 Before you give me the file:
-1. Fix every CHECK warning and TIP that the kit prints in the same round, by cutting words. If a TIP is still there after that, leave it.
-2. Turn every slide into an image and look at it. The font Calibri may look a little different in your image; for text length, trust the kit's CHECK.
+1. Fix every CHECK warning and TIP that the kit prints in the same round, by changing the words. If a TIP is still there after that, leave it.
+2. Turn every slide into an image and look at it. The fonts may look a little different in your image; for text length, trust the kit's CHECK.
 3. Check that every number on the slides matches our calculations.
-Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
+Build, check, correct, check again. Then stop, but never give me a slide with text that overlaps or is cut. Give me the file, and a list of anything you could not fix.
 
 ## P5. My edits
 
 Input: slide numbers, and what to change. Make all edits in one go, then check the changed slides as images again.
-If an edit changes a number, change it on every slide. If an edit makes the story weaker or a number wrong, tell me in one line. Don't change anything else. Give me the new file.
+If an edit changes a number, change it on every slide. If an edit makes the story weaker or a number wrong, or if one of my rules doesn't fit the data, tell me in one line. Don't change anything else. Give me the new file.
 
 ## P6. My talk and memory card
 
@@ -198,9 +210,11 @@ My answers should follow this order: short answer, one number, back to the story
 Stop trying to make the file. Give me assets/template.pptx from this skill as a download. I will fill it in by hand.
 
 For each of the 8 slides (5 main, 3 backups), give me text I can paste:
-- TITLE (one line)
-- BODY: every text on the slide, as short phrases, in the same order as the template
-- CHART: type, the data as a small table with a label column and a value column, and which bar to make teal
+- TITLE (maximum 2 lines)
+- LEFT: the heading, and every text or number, in the same order as the template
+- CHART, if there is one: type, the data as a small table with a label column and a value column, and which bar to make strong blue
+- KEY TAKEAWAYS: 3 x label and text
+- WHAT TO DO: the action and its value
 - FOOTNOTE and SOURCE
 
 Start with slides 1 to 5. Then give me the 3 backups. No explanations.

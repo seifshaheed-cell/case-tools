@@ -1,6 +1,6 @@
 {
   "name": "consulting-case",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Solve a business case from a Word document and build a short consulting PowerPoint",
   "author": {
     "name": "case-tools"
