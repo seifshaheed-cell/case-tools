@@ -1,0 +1,279 @@
+# Copy-paste prompts for the Claude chat app
+
+**Version 4: with the frameworks .** See them all in the slide kit guide. Use one chat for everything. Send the prompts in order. Fill in the [brackets] first.
+
+| Prompt | Minute | What you get |
+|---|---|---|
+| P1 | 4 | A visual page that explains the case, and the strange data |
+| Talk | 9 | Your questions about the case, answered |
+| P2 | 14 | Your answer attacked, and the numbers checked |
+| P3 | 20 | The story: every title, and why the slide is there |
+| P4 | 25 | The PowerPoint, made with [slide_kit.py](plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py) |
+| P4-B | 25 | Only if you can't attach the slide kit |
+| P5 | 37 | Your edits, all together |
+| P6 | 42 | Your talk, 3 keywords, memory card |
+| P7 | 53 | Devil's advocate |
+| Plan B | 35 | Only if the PowerPoint fails |
+
+---
+
+## P1. Understand the case
+
+Attach **two files**: the Word document and [slide_kit.py](plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py). Then send:
+
+```text
+I have 60 minutes to solve the attached case and build a short presentation for a senior partner. The Word document is the only source. The slide kit (plugins/consulting-case/skills/consulting-case/scripts/slide_kit.py) is only for making slides later: look only at its framework menu for now. If you got the kit as a .txt file or as pasted text, save it as slide_kit.py first, without any change. Use simple English and short lines.
+
+Read everything: text, tables, footnotes, emails, interviews. Check the data with code. Do NOT recommend anything yet.
+
+Look for strange data:
+   - totals that don't add up
+   - outliers
+   - mixed units, currencies, or months and years
+   - averages that hide very different groups
+   - mix effects (the total moves only because the share of each group changed)
+   - opinions in emails or interviews that the numbers don't support
+   - interesting data that does not help answer the question
+
+Then give me two things.
+
+A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees it for the first time. Very simple English, large text, navy and teal, no external files. Use these parts, in this order:
+   1. THE QUESTION: copy it word for word. Who decides? Target, deadline and limits.
+   2. THE CLIENT: one line, and a simple picture of how it makes money, as boxes with arrows and real numbers.
+   3. WHAT HAPPENED: 2 or 3 key numbers and one simple chart.
+   4. WHO SAYS WHAT: person | what they say | do the numbers support it? (yes / no / can't check)
+   5. STRANGE DATA: the 6 most important points: where | what is strange | why it matters
+   6. HARD WORDS: up to 5 words from the case, one line each.
+   Write the table number next to every number. Facts only, no advice. Make it in one go and don't polish it: speed matters. If you can't make an artifact, write the same parts as text.
+
+B. IN THE CHAT, 120 words maximum:
+   - the case in 3 short lines
+   - three possible answers (an answer can combine actions), one line each, with the one number that would prove it or kill it
+   - then ask me to explain the case back to you in two sentences
+
+Never invent data. If something is missing, say "missing".
+```
+
+---
+
+## Talk. Ask about the case
+
+```text
+I will now ask questions about the case until I understand it. For each question:
+- answer first, in 80 words or fewer, in very simple English
+- use one real number and say which table it comes from
+- say clearly if it is a fact, an opinion in the case, or your own idea
+- if I understood something wrong, correct me at once
+Don't choose the answer for me, and don't start on the slides.
+```
+
+Good questions: "Explain this like I am 12." "Which table matters most, and why?" "What would make this idea fail?" "I think __. Am I right?"
+
+---
+
+## P2. Attack my answer
+
+```text
+My answer is: [YOUR ANSWER IN ONE SENTENCE], because [REASON 1], [REASON 2], [REASON 3].
+
+Test it with code. Be a devil's advocate: try to prove me wrong first. Start your reply with the 3 strongest attacks on my answer, one line each, and say if each attack is serious or not.
+
+1. Rebuild the tables you need in code. Convert everything to one currency, one unit and one period.
+2. Test my answer and the other possible answers. Split every important average into its groups.
+3. Give me the 3 findings that matter most. They must not overlap, and together they must answer the question. For each one: one number, and "this means...".
+4. Calculate what the answer is worth to the client, and compare it with the target in the case. Show one-time costs separately. Say if the target is reached in the first year, or only later as a yearly rate.
+5. Check each key number a second way. Go back to the document and estimate it with round numbers in 2 or 3 steps. Show a table:
+   key number | by code | by quick estimate | gap % | which table and row the inputs come from
+   If a gap is over 10%, say if it is only rounding or a real mistake. Fix mistakes before you continue.
+   If another table in the document shows the same number, compare with it too.
+6. List every assumption that is yours and not in the document. Which ONE assumption, if wrong, would change the answer? Show the result both ways.
+
+The best answer is the safest one that reaches the target, not always the highest number. If my answer gives more but is riskier, say by how much.
+
+Finish with: my answer is right / partly right / wrong, and the best answer in one sentence.
+Maximum 450 words. Show results, not code. Don't build slides yet.
+```
+
+---
+
+## P3. Write the story
+
+```text
+My decision:
+ANSWER: [ONE SENTENCE]
+X: [FINDING 1]
+Y: [FINDING 2]
+Z: [FINDING 3]
+(If I write "use yours", use the 3 findings you gave me.)
+Give X, Y and Z a short name each, 2 words or fewer. Use the same names on every slide.
+
+Write the storyline for 5 main slides and 3 backup slides. No PowerPoint yet.
+
+Main slides:
+1. Executive summary: the answer, then X, Y, Z with one number each
+2. X: the problem and what to do about it
+3. Y: the problem and what to do about it
+4. Z: the problem and what to do about it, or what it is worth in total
+5. Biggest risk and next steps
+
+6. "Appendix" divider
+
+Backup slides:
+7. Backup for X: the title says the result, for example "The fee adds SAR 6 million a year"
+8. Backup for Y: same style
+9. Backup for Z: same style
+Each backup shows: inputs, steps, result, and the source table.
+
+Each slide must link to the one before it.
+
+Use the framework menu in slide_kit.py.
+Slide 1 is always "summary".
+Slides 2 to 4: choose the ONE framework that proves each finding best, and say why in 8 words or fewer. If you are not sure, use "insight". Use at least 2 different frameworks, and at least 2 slides with a real chart (insight, evidence or curve).
+   The chart must show WHY, not only how much. For example: a waterfall of one order, not only total profit. A curve can show the total path to the target.
+Slide 5 is "roadmap" (work in phases) or "timeline" (work in parallel). Show the first 30 days, then later periods that end at the deadline in the case. In a roadmap, each check must test what the next phase needs.
+Slides 7 to 9 are "backup": short equations, A × B = C, with the source table under each number, the main assumption, and the result if it is wrong.
+
+Maximum 500 words. Use one table for the slides. For each slide, give me: title | why this slide is here, in 10 words | framework | the main numbers and short phrases | what to highlight | source.
+Never invent scores, statuses, names or dates to fill a framework. If it is our judgement or our proposal, say so in the footnote.
+
+Title rules: one sentence, one line, 10 words or fewer and under 55 characters. It says the "so what", not the topic. Every number in a title must also be on the slide.
+Rounding: choose one rounding for the main slides, so the parts add up to the total. Exact numbers go in the backups. If the end number is a yearly rate, or a one-time cost is not included, say it in the footnote. If the target is not reached in the first year, put the first-year number on slide 1 or slide 5.
+Use the client's own words and units.
+
+Then write only the titles, one under the other, so I can check that they tell a story.
+Tell me if X, Y and Z overlap, or if any slide doesn't help answer the question. Then stop and wait.
+```
+
+---
+
+## P4. Build the PowerPoint
+
+```text
+The story is approved. [WRITE ANY CHANGES HERE]
+Biggest risk: [YOUR RISK, HOW YOU MANAGE IT, AND WHEN YOU PAUSE, for example: customers may leave; we test in 10 stores first; we pause if orders fall over 5%]
+First 30 days: [YOUR FIRST STEPS, for example: test the price, call the landlords]
+
+Build the PowerPoint now with the attached slide_kit.py. First run `python slide_kit.py`: it prints the guide and every function, so you don't need to read the whole file. Use the framework we chose for each slide, in this order: summary, finding 1, 2, 3, roadmap or timeline, appendix, backup 1, 2, 3. Choose one icon from the kit for X, Y and Z. Fill every part of a framework, or choose a simpler one. Don't make your own layouts, and don't change the kit's colours, fonts or positions.
+
+Rules:
+- Short phrases, no full sentences. Use **double stars** for the 2 or 3 most important words in a phrase.
+- Use the same rounding on all main slides, so the parts add up to the total. In the backups, write for example "6.05m, shown as 6".
+- Highlight one bar or line in each chart. Teal means "look here", not "good".
+- If a text does not fit, cut words. Never make the font smaller.
+- Use the gap arrow only when the total change is part of the message.
+- Put the unit in every chart subtitle. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
+
+Before you give me the file:
+1. Fix every CHECK warning and TIP that the kit prints in the same round, by cutting words. If a TIP is still there after that, leave it.
+2. Turn every slide into an image and look at it. The font Calibri may look a little different in your image; for text length, trust the kit's CHECK.
+3. Check that every number on the slides matches our calculations.
+Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
+```
+
+---
+
+## P4-B. Only if you can't attach the slide kit
+
+```text
+The story is approved. [WRITE ANY CHANGES HERE]
+Biggest risk: [YOUR RISK, HOW YOU MANAGE IT, AND WHEN YOU PAUSE]
+First 30 days: [YOUR FIRST STEPS]
+
+Build the PowerPoint with python-pptx, 13.33 x 7.5 inches, white background, font Calibri. 9 slides: 5 main, "Appendix", 3 backups. Positions are in inches from the left (x) and the top (y).
+
+Colours: navy 0A1D37, dark teal 0B4F66, teal 00838A (key numbers, the one highlighted bar), light teal E4F2F3, light grey FAFBFD, gold B8891B, cream FBF4E1, green 11705A, light green EAF5F0, red B3261E, light red FCEDEB, text 1C2B40, grey text 5A6776, normal bars BFD3DB, total bars 56677B.
+Cards: light fill, thin outline D3DCE5, slightly round corners, no shadow. Headings inside cards: capitals, bold, 14 pt. Body text 14 to 18 pt.
+
+Every slide except 6:
+- Navy band, full width, y 0 to 1.2. Title at x 0.5, y 0.16: 28 pt bold white, ONE line, 9.9 wide. Under it one teal line, 16 pt: what the slide shows. On the right, a thin vertical line and the 3 names of X, Y and Z under each other, 14 pt. The current one is bold light teal.
+- Bottom bar, x 0.5 to 12.83, y 6.86 to 7.26: footnote on the left, "Source: Case document, Table __; team analysis" on the right, slide number, 12 pt. If a target is a yearly rate, or a one-time cost is not included, say it in the footnote.
+
+Slide 1, executive summary:
+- Top card, y 1.4 to 2.7, in 4 parts: THE PROBLEM, THE ANSWER, THE IMPACT, THE DECISION. 10 words or fewer each.
+- 3 cards, y 2.85 to 5.6, one for X, Y and Z: numbered circle and name, big number (44 pt teal) with its unit, action (18 pt bold), reason (16 pt).
+- Strip, y 5.75 to 6.7: navy block "OUR TARGET", then start number, arrow, end number (40 pt), unit, and the first step.
+
+Slides 2 to 4, findings: on the left, x 0.5 to 2.9, four round badges under each other: INSIGHT, EVIDENCE, IMPLICATION, RECOMMENDATION. On the right, x 3.0 to 12.83, the matching panels:
+- Insight, y 1.4 to 2.1: dark teal, the takeaway in white, 20 pt bold.
+- Evidence, y 2.2 to 5.1: white card, a real PowerPoint chart on the left two thirds, 2 key numbers (28 pt teal) with short phrases on the right.
+- Implication, y 5.2 to 5.9: cream, why it matters, 18 pt bold.
+- Recommendation, y 6.0 to 6.7: light green, what to do on the left and what it is worth on the right.
+For a waterfall, use a stacked column with a hidden base: totals in the total colour, changes in the normal colour, the one key bar teal. If a bar crosses zero, split it into one part above and one part below zero, with no hidden base. For negative bars, set invertIfNegative to 0 for the series and for each coloured bar. Labels 14 pt: white on dark bars, dark on light bars. No gridlines, no value axis.
+
+Slide 5, roadmap: a card with 3 phases side by side, x 1.65 to 9.0, y 1.4 to 5.3, and the rows Phase, Goal, Key activities, Go on when. On the right a panel with a navy header: WHO DOES WHAT. Below, y 5.45 to 6.7, a strip with a navy block "RISKS": biggest risk, how we manage it, when we pause.
+
+Slide 6: full navy background, "Appendix" in white, 48 pt.
+
+Slides 7 to 9, backups: 2 to 4 rows of large equations, for example 3.5 × 2.0m = 7.0m. Each row is a card with a navy name block on the left. Numbers 28 pt, the result bold teal. Under each number, 14 pt grey: what it is and its source table. Write for example "6.05m, shown as 6". At the bottom, a cream strip with the main assumption.
+
+Short phrases only. Same rounding on all main slides. Then turn every slide into an image, fix overlaps and titles on two lines, and check every number against our calculations. Build, check, correct once, check again. Then stop: give me the file, and a list of anything you could not fix.
+```
+
+---
+
+## P5. My edits
+
+```text
+These are my edits. Make all of them in one go, then check the changed slides as images again:
+1. [SLIDE NUMBER: WHAT TO CHANGE]
+2. [SLIDE NUMBER: WHAT TO CHANGE]
+If an edit changes a number, change it on every slide. If an edit makes the story weaker or a number wrong, tell me in one line. Don't change anything else. Give me the new file.
+```
+
+---
+
+## P6. My talk and memory card
+
+```text
+Write my talk for the 5 main slides. Maximum 2 minutes 45 seconds, about 350 words. Simple spoken English, short sentences, no jargon. Don't repeat the slide titles word for word.
+
+Use exactly this skeleton:
+- "[Client] needs to decide __. The real question is __."
+- "My recommendation is __, for three reasons: X, Y, Z."
+- "First, __." One main rounded number. "This means __." Then a short question that leads to the next slide.
+- "Second, __." One main rounded number. "This means __." Then a short question that leads to the next slide.
+- "Third, __." One main rounded number. "This means __."
+- "The biggest risk is __. We'd manage it by __."
+- "In the first 30 days, I'd __."
+- "So: __, because X, Y and Z."
+
+Then give me:
+A. 3 KEYWORDS: one word each for X, Y and Z.
+B. 30-SECOND VERSION: answer, three reasons, risk, first step.
+C. MEMORY CARD, 8 lines maximum: question, answer, X + number, Y + number, Z + number, risk, first 30 days, keywords.
+```
+
+---
+
+## P7. Devil's advocate
+
+```text
+Be a tough managing partner at a consulting firm. You have just seen my presentation. Be a devil's advocate: don't be nice, and don't help me before I answer. Ask me 3 hard questions, ONE at a time. Wait for my answer each time.
+
+Question 1: attack my most important number.
+Question 2: attack the business logic. Why would this fail in real life?
+Question 3: ask for something that is not on my slides.
+
+After each answer, tell me in 2 short lines: what was weak, and a better answer in under 20 seconds. Then ask the next one.
+My answers should follow this order: short answer, one number, back to the story. Tell me if I sound defensive.
+```
+
+Short on time? Change "3 hard questions" to "1 hard question".
+
+---
+
+## Plan B. If the PowerPoint fails
+
+Use this at minute 35 if you have no file that opens. Then fill in [template.pptx](plugins/consulting-case/skills/consulting-case/assets/template.pptx).
+
+```text
+Stop trying to make the file. I will build the slides by hand.
+
+For each of the 8 slides (5 main, 3 backups), give me text I can paste:
+- TITLE (one line)
+- BODY: every text on the slide, as short phrases, in the same order as the template
+- CHART: type, the data as a small table with a label column and a value column, and which bar to make teal
+- FOOTNOTE and SOURCE
+
+Start with slides 1 to 5. Then give me the 3 backups. No explanations.
+```

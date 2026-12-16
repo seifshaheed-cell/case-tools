@@ -1,0 +1,14 @@
+{
+  "name": "case-tools",
+  "owner": {
+    "name": "case-tools"
+  },
+  "description": "Tools for business cases",
+  "plugins": [
+    {
+      "name": "consulting-case",
+      "source": "./plugins/consulting-case",
+      "description": "Solve a business case from a Word document and build a short consulting PowerPoint"
+    }
+  ]
+}
