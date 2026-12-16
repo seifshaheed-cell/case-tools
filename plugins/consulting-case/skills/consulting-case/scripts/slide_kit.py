@@ -479,7 +479,7 @@ class Deck:
 
     def save(self, path, check_count=True):
         if check_count and len(self.p.slides) != 9: self.warn.append(f"{len(self.p.slides)} slides, expected 9 (5 main, Appendix, 3 backups)")
-        self.p.save(path)
+        c = self.p.core_properties; c.author = c.last_modified_by = ""; c.title = self.p.slides[0].shapes.title.text if len(self.p.slides) else ""; self.p.save(path)
         try: sys.stdout.reconfigure(encoding="utf-8")
         except Exception: pass
         print("\n".join(self.tips)) if self.tips else None; print("\n".join("CHECK " + w for w in self.warn) or "CHECK: all texts fit, all waterfalls add up"); print("saved", path)
