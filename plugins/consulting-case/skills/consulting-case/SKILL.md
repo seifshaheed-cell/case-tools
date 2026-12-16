@@ -34,7 +34,9 @@ If the user sends a Word case without a command, do P1.
 
 ## P1. Understand the case
 
-Read everything: text, tables, footnotes, emails, interviews. Check the data with code. Do NOT recommend anything yet.
+Read everything: text, tables, graphs, footnotes, emails, interviews. Check the data with code. Do NOT recommend anything yet.
+
+The graphs are often pictures, so they are not in the text. Take them out of the Word file with code (unzip word/media and word/charts) and look at every one. A long document has a lot that is not useful: find what answers the question.
 
 Look for strange data:
    - totals that don't add up
@@ -44,6 +46,7 @@ Look for strange data:
    - mix effects (the total moves only because the share of each group changed)
    - opinions in emails or interviews that the numbers don't support
    - interesting data that does not help answer the question
+   - graphs that mislead: the axis does not start at 0, or the graph does not match the tables
 
 Then give me two things.
 
@@ -53,8 +56,9 @@ A. ONE VISUAL PAGE (an HTML artifact) that explains the case to someone who sees
    3. WHAT HAPPENED: 2 or 3 key numbers and one simple chart.
    4. WHO SAYS WHAT: person | what they say | do the numbers support it? (yes / no / can't check)
    5. STRANGE DATA: the 6 most important points: where | what is strange | why it matters
-   6. HARD WORDS: up to 5 words from the case, one line each.
-   Write the table number next to every number. Facts only, no advice. Make it in one go and don't polish it: speed matters. If you can't make an artifact, write the same parts as text.
+   6. READ THESE YOURSELF: the 5 tables or graphs that matter most, with section number and why.
+   7. HARD WORDS: up to 5 words from the case, one line each.
+   Write the table or figure number next to every number. Facts only, no advice. Make it in one go and don't polish it: speed matters. If you can't make an artifact, write the same parts as text.
 
 B. IN THE CHAT, 120 words maximum:
    - the case in 3 short lines
