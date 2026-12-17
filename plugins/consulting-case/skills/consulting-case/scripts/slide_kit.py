@@ -2,6 +2,7 @@
 
     from slide_kit import Deck
     d = Deck(sections=["Delivery", "Stores", "Prices"])      # short names of X, Y, Z (2 words or fewer)
+    d = Deck(sections=[...], kind="reasons")                  # for a yes/no question: X, Y, Z are reasons, and the labels change
     d.summary(...)                                            # slide 1
     d.finding(1, ...); d.finding(2, ...); d.finding(3, ...)   # slides 2-4: left = the proof, right = key takeaways
     d.plan(...)                                               # slide 5
@@ -87,7 +88,9 @@ LX, LW, RX, RW, PT, PH = .85, 8.45, 9.45, 3.05, 1.72, 4.08      # left panel, ri
 
 
 class Deck:
-    def __init__(self, sections, source="Case document"):
+    def __init__(self, sections, source="Case document", kind="actions"):
+        if kind not in ("actions", "reasons"): raise ValueError('kind is "actions" or "reasons"')
+        self.why = kind == "reasons"
         self.sec, self.src, self.warn, self.tips, self._band = list(sections), source, [], [], False
         p = self.p = Presentation(); p.slide_width, p.slide_height = I(13.333), I(7.5)
         for ly in list(p.slide_layouts):
@@ -219,8 +222,9 @@ class Deck:
     # ---------- slides ----------
     def summary(self, title, rows, total, takeaways, decision, source, notes=None, unit="SAR million a year"):
         """SLIDE 1. rows: X, Y, Z = 3 x (what we found, what to do, worth), about 12 words each; worth: '+6'. total: ('Profit', '18', '30').
+        With kind="reasons": rows = 3 x (the reason, the proof, one number), and total = (the number that decides, its value today, its value if they follow our answer).
         takeaways: 3 x (label, text), for example problem, answer, effect in the first year. decision: what the client must decide today, one line. unit: unit of the worth column."""
-        s = self._slide(title, 0, source, notes); self.panel(s, LX, LW, "Our recommendation in three parts"); y = PT + .56; cols = ((1.42, 3.35, "What we found"), (4.95, 2.6, "What to do"), (7.7, 1.5, ["Worth", unit]))
+        s = self._slide(title, 0, source, notes); self.panel(s, LX, LW, "Our answer: three reasons" if self.why else "Our recommendation in three parts"); y = PT + .56; cols = ((1.42, 3.35, "Reason"), (4.95, 2.6, "Proof"), (7.7, 1.5, ["Key number"] + ([unit] if unit != "SAR million a year" else []))) if self.why else ((1.42, 3.35, "What we found"), (4.95, 2.6, "What to do"), (7.7, 1.5, ["Worth", unit]))
         for x, w, t in cols: self.text(s, t, x, y, w, .42, 11, "mid", al="c" if x > 7 else "l", an="m", gap=0)
         for i, (a, b, v) in enumerate(rows):
             q = y + .44 + i * .78; self.line(s, LX + .1, q, LX + LW - .1, q, "line", .75); self.num(s, i + 1, LX + .12, q + .23)
@@ -231,8 +235,9 @@ class Deck:
 
     def finding(self, n, title, left_title, left, takeaways, do, source, notes=None):
         """SLIDES 2-4. left_title: topic, years and unit, no opinion: 'One delivery order, 2025 (SAR)'. left: see the top of this file.
-        takeaways: 3 x (label of 2 words, about 20 words), same order as the left side. do: (action, value), for example ('Add a SAR 3 fee in all stores', '+SAR 6 million a year')."""
-        s = self._slide(title, n, source, notes); self.panel(s, LX, LW, left_title); self._left(s, left); self.takeaways(s, takeaways); self.action(s, do)
+        takeaways: 3 x (label of 2 words, about 20 words), same order as the left side. do: (action, value), for example ('Add a SAR 3 fee in all stores', '+SAR 6 million a year').
+        With kind="reasons", do = (what this reason means for the decision, key number), for example ('Customers do not want it: only 4 of 20 would buy', '20%')."""
+        s = self._slide(title, n, source, notes); self.panel(s, LX, LW, left_title); self._left(s, left); self.takeaways(s, takeaways); self.action(s, do, *(("What it means", "bulb") if self.why else ()))
 
     def plan(self, title, periods, rows, takeaways, do, source, notes=None, milestones=()):
         """SLIDE 5. periods: 3-4 names. rows: 3-4 x (workstream, who, [(first period 0.., last period, text, 'now' or 'later'), ...]). milestones: 1-3 x (period 0.., text), at the end of that period.
